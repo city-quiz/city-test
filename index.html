@@ -1,0 +1,1049 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>中国城市生活契合度测评 · 寻找你的灵魂栖息地</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Noto Serif SC & Noto Sans SC & Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+SC:wght@300;400;500;600;700&family=Noto+Serif+SC:wght@500;600;700&display=swap" rel="stylesheet">
+  <!-- Font Awesome for crisp icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Noto Sans SC"', 'Inter', 'sans-serif'],
+            serif: ['"Noto Serif SC"', 'serif'],
+          },
+          colors: {
+            paper: '#FAF8F5',
+            ink: '#1E232A',
+            muted: '#646B75',
+            accent: '#C85A32',
+            accentLight: '#F6E8E2',
+            sage: '#3D6B5E',
+            sand: '#EFECE6',
+          },
+          boxShadow: {
+            'editorial': '0 20px 50px -12px rgba(30, 35, 42, 0.08)',
+            'card': '0 4px 20px -2px rgba(30, 35, 42, 0.05)',
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    body {
+      background-color: #FAF8F5;
+      color: #1E232A;
+      background-image: 
+        radial-gradient(at 0% 0%, rgba(200, 90, 50, 0.06) 0px, transparent 50%),
+        radial-gradient(at 100% 100%, rgba(61, 107, 94, 0.07) 0px, transparent 50%);
+      min-height: 100vh;
+    }
+
+    /* Smooth Card Transition Animations */
+    .fade-slide-enter {
+      animation: fadeSlideIn 0.42s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    @keyframes fadeSlideIn {
+      from {
+        opacity: 0;
+        transform: translateY(14px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .option-btn {
+      transition: all 0.22s cubic-bezier(0.25, 0.8, 0.25, 1);
+    }
+
+    .option-btn:hover {
+      transform: translateY(-2px);
+      border-color: #C85A32;
+      background-color: #FFFDFB;
+    }
+
+    .option-btn:active {
+      transform: scale(0.99);
+    }
+
+    .option-selected {
+      border-color: #C85A32 !important;
+      background-color: #FDF6F3 !important;
+      box-shadow: 0 6px 18px -4px rgba(200, 90, 50, 0.16);
+    }
+
+    /* Custom subtle scrollbar */
+    ::-webkit-scrollbar {
+      width: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #FAF8F5;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #D6D1C7;
+      border-radius: 9999px;
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-accentLight selection:text-accent flex flex-col justify-between">
+
+  <!-- Top Minimal Navigation Bar -->
+  <header class="w-full max-w-3xl mx-auto px-5 pt-6 pb-2 flex items-center justify-between">
+    <div class="flex items-center space-x-2.5">
+      <span class="w-2.5 h-2.5 rounded-full bg-accent inline-block"></span>
+      <span class="font-serif font-semibold tracking-wider text-sm sm:text-base text-ink">城市栖息地指南 · CITY ATLAS</span>
+    </div>
+    <div id="header-badge" class="text-xs font-medium px-3 py-1 rounded-full bg-sand text-muted tracking-wide">
+      15题深度人格侧写
+    </div>
+  </header>
+
+  <!-- Main Content Container -->
+  <main class="w-full max-w-3xl mx-auto px-4 sm:px-6 py-6 flex-grow flex items-center justify-center">
+
+    <!-- ==================== 1. INTRO SCREEN ==================== -->
+    <section id="intro-screen" class="w-full bg-white/90 backdrop-blur-md border border-stone-200/80 rounded-3xl p-7 sm:p-12 shadow-editorial fade-slide-enter">
+      <div class="inline-flex items-center space-x-2 px-3.5 py-1.5 rounded-full bg-accentLight text-accent text-xs font-semibold mb-6">
+        <i class="fa-solid fa-compass"></i>
+        <span>基于美世宜居维度 &amp; 大五环境人格模型</span>
+      </div>
+
+      <h1 class="font-serif text-3xl sm:text-4xl md:text-[42px] font-bold text-ink leading-tight mb-5">
+        中国城市生活契合度测评
+      </h1>
+
+      <p class="text-muted text-base sm:text-lg leading-relaxed mb-8">
+        每座城市都有自己的呼吸频率与脾气秉性。我们抛开了枯燥的指标罗列，用 <strong class="text-ink font-medium">15 个日常直觉与生活切片</strong>，帮你从全国省级行政区及代表城市中，找到那座真正懂你、能安放你灵魂的城。
+      </p>
+
+      <!-- Dimension Pills -->
+      <div class="grid grid-cols-2 sm:grid-cols-5 gap-2.5 mb-9">
+        <div class="bg-paper border border-stone-200/70 rounded-2xl p-3 text-center">
+          <div class="text-accent text-sm mb-1"><i class="fa-solid fa-cloud-sun"></i></div>
+          <div class="text-xs font-semibold text-ink">体感环境</div>
+        </div>
+        <div class="bg-paper border border-stone-200/70 rounded-2xl p-3 text-center">
+          <div class="text-accent text-sm mb-1"><i class="fa-solid fa-bolt"></i></div>
+          <div class="text-xs font-semibold text-ink">节奏野心</div>
+        </div>
+        <div class="bg-paper border border-stone-200/70 rounded-2xl p-3 text-center">
+          <div class="text-accent text-sm mb-1"><i class="fa-solid fa-utensils"></i></div>
+          <div class="text-xs font-semibold text-ink">味蕾社交</div>
+        </div>
+        <div class="bg-paper border border-stone-200/70 rounded-2xl p-3 text-center">
+          <div class="text-accent text-sm mb-1"><i class="fa-solid fa-house-chimney"></i></div>
+          <div class="text-xs font-semibold text-ink">成本底线</div>
+        </div>
+        <div class="col-span-2 sm:col-span-1 bg-paper border border-stone-200/70 rounded-2xl p-3 text-center">
+          <div class="text-accent text-sm mb-1"><i class="fa-solid fa-feather-pointed"></i></div>
+          <div class="text-xs font-semibold text-ink">灵魂底色</div>
+        </div>
+      </div>
+
+      <div class="flex flex-col sm:flex-row items-center justify-between gap-4 pt-2 border-t border-stone-100">
+        <div class="text-xs text-muted flex items-center space-x-2">
+          <i class="fa-regular fa-clock"></i>
+          <span>预计耗时 2 分钟 · 请凭第一直觉作答</span>
+        </div>
+        <button onclick="startQuiz()" class="w-full sm:w-auto px-8 py-4 rounded-2xl bg-ink hover:bg-accent text-white font-medium text-base transition-all duration-300 shadow-lg hover:shadow-xl flex items-center justify-center space-x-2.5 group cursor-pointer">
+          <span>开始探索你的城市</span>
+          <i class="fa-solid fa-arrow-right text-sm group-hover:translate-x-1 transition-transform"></i>
+        </button>
+      </div>
+    </section>
+
+    <!-- ==================== 2. QUIZ SCREEN ==================== -->
+    <section id="quiz-screen" class="hidden w-full bg-white/95 backdrop-blur-md border border-stone-200/80 rounded-3xl p-6 sm:p-10 shadow-editorial">
+      <!-- Top Progress & Dimension Indicator -->
+      <div class="mb-7">
+        <div class="flex items-center justify-between text-xs font-medium mb-2.5">
+          <span id="dimension-tag" class="px-3 py-1 rounded-full bg-sand text-ink font-semibold">
+            维度一 · 体感与环境
+          </span>
+          <span class="text-muted font-mono">
+            <strong id="current-q-num" class="text-ink text-sm">01</strong> / 15
+          </span>
+        </div>
+        <!-- Progress Bar -->
+        <div class="w-full h-2 bg-sand rounded-full overflow-hidden">
+          <div id="progress-bar" class="h-full bg-accent rounded-full transition-all duration-500 ease-out" style="width: 6.66%;"></div>
+        </div>
+      </div>
+
+      <!-- Question Card Container (Animated on change) -->
+      <div id="question-container" class="fade-slide-enter">
+        <h2 id="question-text" class="font-serif text-xl sm:text-2xl font-bold text-ink leading-snug mb-6">
+          1. 推开窗，你最想看到什么？
+        </h2>
+
+        <!-- Options List -->
+        <div id="options-list" class="space-y-3.5">
+          <!-- Dynamically injected options -->
+        </div>
+      </div>
+
+      <!-- Bottom Navigation Controls -->
+      <div class="mt-8 pt-5 border-t border-stone-100 flex items-center justify-between">
+        <button id="prev-btn" onclick="prevQuestion()" class="px-4 py-2.5 rounded-xl text-sm font-medium text-muted hover:text-ink hover:bg-sand/70 transition-colors flex items-center space-x-2 disabled:opacity-30 disabled:pointer-events-none cursor-pointer">
+          <i class="fa-solid fa-arrow-left text-xs"></i>
+          <span>上一题</span>
+        </button>
+
+        <span class="text-xs text-stone-400 hidden sm:inline">点击选项自动进入下一题</span>
+
+        <button id="next-btn" onclick="nextQuestion()" class="px-5 py-2.5 rounded-xl text-sm font-medium bg-sand text-ink hover:bg-ink hover:text-white transition-colors hidden cursor-pointer">
+          <span>下一题</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- ==================== 3. RESULT SCREEN (MINIMALIST LONG-FORM SCROLL) ==================== -->
+    <section id="result-screen" class="hidden w-full max-w-2xl mx-auto pt-4 pb-20 fade-slide-enter">
+      
+      <!-- Chapter 0: Editorial Header & Persona Title -->
+      <header class="pb-10 border-b border-stone-200/90">
+        <div class="flex items-center justify-between text-xs tracking-widest uppercase text-muted mb-5">
+          <span>CITY HABITAT REPORT · 专属栖息地手札</span>
+          <span id="result-code" class="font-mono text-accent">主导倾向：A 型</span>
+        </div>
+
+        <h1 id="result-title" class="font-serif text-3xl sm:text-5xl font-bold text-ink tracking-tight leading-tight mb-6">
+          高浓度契约都市
+        </h1>
+
+        <p id="result-quote" class="font-serif text-lg sm:text-xl text-accent/90 leading-relaxed pl-4 border-l-2 border-accent mb-8">
+          “你不是冷漠，你只是把最宝贵的精力留给真正值得的人和事。”
+        </p>
+
+        <!-- Editorial Atmospheric Hero Image -->
+        <figure class="w-full overflow-hidden rounded-2xl bg-sand/70 border border-stone-200/60">
+          <div class="relative aspect-[16/9] w-full overflow-hidden">
+            <img
+              id="result-hero-img"
+              src=""
+              alt="城市栖息地意境插画"
+              class="w-full h-full object-cover transition-transform duration-700 hover:scale-[1.02]"
+              loading="lazy"
+            />
+          </div>
+          <figcaption id="result-hero-caption" class="px-4 py-2.5 text-xs text-muted flex items-center justify-between bg-white/60">
+            <span>VISUAL ATMOSPHERE · 城市意境侧写</span>
+            <span id="result-hero-tag" class="font-mono text-[11px] text-ink/70"></span>
+          </figcaption>
+        </figure>
+      </header>
+
+      <!-- Chapter I: Inner Monologue (懂你的内心戏) -->
+      <article class="py-11 border-b border-stone-200/80">
+        <div class="text-xs font-mono tracking-widest text-muted uppercase mb-3">
+          01 / INNER MONOLOGUE
+        </div>
+        <h2 class="font-serif text-xl sm:text-2xl font-bold text-ink mb-5">
+          懂你的内心戏
+        </h2>
+        <div id="result-inner-voice" class="space-y-4 text-base sm:text-[17px] text-ink/85 leading-[1.9] font-normal">
+          <!-- Multi-paragraph empathetic analysis injected here -->
+        </div>
+      </article>
+
+      <!-- Chapter II: A Day in Your Ideal City (理想日常的一天) -->
+      <article class="py-11 border-b border-stone-200/80">
+        <div class="text-xs font-mono tracking-widest text-muted uppercase mb-3">
+          02 / A DAY IN YOUR LIFE
+        </div>
+        <h2 class="font-serif text-xl sm:text-2xl font-bold text-ink mb-5">
+          理想日常的完整切片
+        </h2>
+        <div id="result-daily-slice" class="space-y-4 text-base sm:text-[17px] text-ink/85 leading-[1.9] font-normal mb-7">
+          <!-- Multi-paragraph vivid daily slice injected here -->
+        </div>
+
+        <!-- Secondary Atmospheric Slice Image -->
+        <figure class="w-full overflow-hidden rounded-2xl bg-sand/70 border border-stone-200/60">
+          <div class="relative aspect-[21/9] w-full overflow-hidden">
+            <img
+              id="result-slice-img"
+              src=""
+              alt="理想日常氛围切片"
+              class="w-full h-full object-cover transition-transform duration-700 hover:scale-[1.02]"
+              loading="lazy"
+            />
+          </div>
+          <figcaption id="result-slice-caption" class="px-4 py-2 text-xs text-muted bg-white/60 italic">
+          </figcaption>
+        </figure>
+      </article>
+
+      <!-- Chapter III: Recommended Cities (专属标准行政坐标清单) -->
+      <article class="py-11 border-b border-stone-200/80">
+        <div class="flex items-baseline justify-between mb-3">
+          <span class="text-xs font-mono tracking-widest text-muted uppercase">
+            03 / RECOMMENDED COORDINATES
+          </span>
+          <span class="text-xs text-muted">标准行政区划全称</span>
+        </div>
+        <h2 class="font-serif text-xl sm:text-2xl font-bold text-ink mb-8">
+          为你锁定的灵魂坐标
+        </h2>
+
+        <div id="result-cities-list" class="divide-y divide-stone-200/70">
+          <!-- Clean editorial city entries injected here -->
+        </div>
+      </article>
+
+      <!-- Chapter IV: Minimalist Textual Spectrum (极简栖息基因比例条) -->
+      <article class="py-11 border-b border-stone-200/80">
+        <div class="flex items-baseline justify-between mb-3">
+          <span class="text-xs font-mono tracking-widest text-muted uppercase">
+            04 / HABITAT SPECTRUM
+          </span>
+          <span id="answer-sequence-tag" class="text-xs font-mono text-muted"></span>
+        </div>
+        <h2 class="font-serif text-xl sm:text-2xl font-bold text-ink mb-7">
+          你的四维栖息基因比例
+        </h2>
+
+        <div id="score-bars-container" class="space-y-6">
+          <!-- Minimalist thin hairline bars injected here -->
+        </div>
+      </article>
+
+      <!-- Chapter V: Minimalist Actions -->
+      <footer class="pt-10 flex flex-col sm:flex-row items-center justify-between gap-4">
+        <button onclick="copyResultText()" class="w-full sm:w-auto flex-1 py-4 px-7 rounded-xl bg-ink hover:bg-accent text-white font-medium text-sm sm:text-base transition-colors duration-300 flex items-center justify-center space-x-2.5 cursor-pointer">
+          <i class="fa-regular fa-copy"></i>
+          <span>复制完整测评手札</span>
+        </button>
+
+        <button onclick="restartQuiz()" class="w-full sm:w-auto py-4 px-7 rounded-xl border border-stone-300 hover:border-ink text-ink font-medium text-sm sm:text-base transition-colors duration-300 flex items-center justify-center space-x-2 cursor-pointer">
+          <i class="fa-solid fa-rotate-left text-xs"></i>
+          <span>重新测评</span>
+        </button>
+      </footer>
+    </section>
+
+  </main>
+
+  <!-- Toast Notification (Replaces alert) -->
+  <div id="toast-box" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 pointer-events-none opacity-0 transition-all duration-300 transform translate-y-3">
+    <div class="bg-ink text-white text-sm font-medium px-5 py-3 rounded-2xl shadow-xl flex items-center space-x-2.5">
+      <i class="fa-solid fa-circle-check text-emerald-400"></i>
+      <span id="toast-message">测评结果已复制到剪贴板！</span>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="w-full max-w-3xl mx-auto px-5 py-6 text-center text-xs text-muted">
+    <p>中国城市生活契合度测评 · 愿你在辽阔山河中找到最熨帖的烟火与自由</p>
+  </footer>
+
+  <!-- ==================== JAVASCRIPT LOGIC ==================== -->
+  <script>
+    // 1. All 15 Concise, Non-Leading Questions
+    const questions = [
+      {
+        id: 1,
+        dimension: "维度一 · 体感与环境",
+        text: "1. 推开窗，你最想看到什么？",
+        options: [
+          { key: "A", text: "整齐现代的楼宇天际线" },
+          { key: "B", text: "郁郁葱葱的行道树与老街巷" },
+          { key: "C", text: "起伏的山峦、江河或湖泊" },
+          { key: "D", text: "开阔的海面或一望无际的平原" }
+        ]
+      },
+      {
+        id: 2,
+        dimension: "维度一 · 体感与环境",
+        text: "2. 哪种天气最让你感到舒适？",
+        options: [
+          { key: "A", text: "四季分明，冬天冷得干脆，夏天晒得痛快" },
+          { key: "B", text: "湿润温热，草木常青，几乎不用穿厚羽绒服" },
+          { key: "C", text: "整体温和，哪怕阴雨连绵也觉得很有氛围" },
+          { key: "D", text: "晴天多、空气干爽，晒被子有阳光的味道" }
+        ]
+      },
+      {
+        id: 3,
+        dimension: "维度一 · 体感与环境",
+        text: "3. 早上出门，你最能接受的通勤状态是？",
+        options: [
+          { key: "A", text: "钻进地铁，戴上耳机刷 45 分钟手机" },
+          { key: "B", text: "骑车或步行，15 分钟内吹着风到达" },
+          { key: "C", text: "自己开车，享受路宽车少的掌控感" },
+          { key: "D", text: "步行去街角吃个早点，顺便晃去上班" }
+        ]
+      },
+      {
+        id: 4,
+        dimension: "维度二 · 节奏与野心",
+        text: "4. 现阶段，你把“搞钱与上升”排在生活里的第几位？",
+        options: [
+          { key: "A", text: "第一位，愿意为此牺牲休息和居住空间" },
+          { key: "B", text: "前三位，希望努力能换来体面的安家生活" },
+          { key: "C", text: "够用就行，下班后的个人时间绝对神圣" },
+          { key: "D", text: "顺其自然，更在乎每天过得开不开心" }
+        ]
+      },
+      {
+        id: 5,
+        dimension: "维度二 · 节奏与野心",
+        text: "5. 你理想的周末下午是怎么度过的？",
+        options: [
+          { key: "A", text: "逛美术馆、看先锋话剧、泡在独立书店" },
+          { key: "B", text: "约朋友去新开的网红店、Livehouse 或市集" },
+          { key: "C", text: "在公园草坪发呆、江边散步、喝茶聊天" },
+          { key: "D", text: "宅家休息，或去近郊爬山、露营、看海" }
+        ]
+      },
+      {
+        id: 6,
+        dimension: "维度二 · 节奏与野心",
+        text: "6. 深夜 11 点，你希望楼下的街道是什么样子？",
+        options: [
+          { key: "A", text: "依然灯火通明，随时能叫到外卖和夜宵" },
+          { key: "B", text: "只有零星便利店亮着灯，安静、安全、有秩序" },
+          { key: "C", text: "烧烤摊和大排档正热闹，充满烟火气" },
+          { key: "D", text: "晚风习习，适合一个人戴耳机夜跑或散步" }
+        ]
+      },
+      {
+        id: 7,
+        dimension: "维度三 · 味蕾与社交",
+        text: "7. 连续吃一个月，哪种饮食习惯最不会让你想家？",
+        options: [
+          { key: "A", text: "口味重、油香浓郁、越吃越上头" },
+          { key: "B", text: "讲究食材原味，清淡、鲜美、带点甜或汤水" },
+          { key: "C", text: "碳水扎实管饱，面点丰富，咸香实在" },
+          { key: "D", text: "菜系越杂越好，今天日料明天火锅，从不重样" }
+        ]
+      },
+      {
+        id: 8,
+        dimension: "维度三 · 味蕾与社交",
+        text: "8. 在社交关系中，你最舒服的状态是？",
+        options: [
+          { key: "A", text: "互不打扰，邻里见面点个头，边界感极强" },
+          { key: "B", text: "大家来自五湖四海，没人追问你的背景和家事" },
+          { key: "C", text: "邻里街坊热络，老板记得你的口味，有人情味" },
+          { key: "D", text: "圈子固定，有几个认识多年的老友常聚即可" }
+        ]
+      },
+      {
+        id: 9,
+        dimension: "维度三 · 味蕾与社交",
+        text: "9. 面对一个完全陌生的环境，你的第一直觉是？",
+        options: [
+          { key: "A", text: "兴奋，变化越快、机会越多，我越有安全感" },
+          { key: "B", text: "谨慎，先看规则清不清晰、生活便不便利" },
+          { key: "C", text: "随性，只要吃得惯、天气好，哪儿都能扎根" },
+          { key: "D", text: "怀旧，喜欢有历史故事和老建筑的地方" }
+        ]
+      },
+      {
+        id: 10,
+        dimension: "维度四 · 成本与底线",
+        text: "10. 关于住在哪里，你现阶段的底线是？",
+        options: [
+          { key: "A", text: "哪怕住老破小或合租，也必须留在核心区" },
+          { key: "B", text: "可以住远一点，但必须宽敞、独立、有品质" },
+          { key: "C", text: "租售比要合理，不想一辈子为房子打工" },
+          { key: "D", text: "最好推窗有景，阳台能养花晒太阳" }
+        ]
+      },
+      {
+        id: 11,
+        dimension: "维度四 · 成本与底线",
+        text: "11. 你对医疗、教育等公共配套的在意程度是？",
+        options: [
+          { key: "A", text: "极度在意，必须是国内最顶尖的配置" },
+          { key: "B", text: "比较在意，需要省会级别的稳妥保障" },
+          { key: "C", text: "够用就好，目前更看重当下的生活体验" },
+          { key: "D", text: "随缘，大病去大城市看，平时图个清静" }
+        ]
+      },
+      {
+        id: 12,
+        dimension: "维度四 · 成本与底线",
+        text: "12. 你对“离开家乡”的距离感接受度是？",
+        options: [
+          { key: "A", text: "越远越好，喜欢彻底独立、重新开始的感觉" },
+          { key: "B", text: "高铁 3-4 小时内，想家了周末就能回去" },
+          { key: "C", text: "只要有机场直飞，距离不是问题" },
+          { key: "D", text: "还是希望留在熟悉的文化圈和方言区附近" }
+        ]
+      },
+      {
+        id: 13,
+        dimension: "维度五 · 灵魂底色",
+        text: "13. 如果把城市比作一个人，你最想和哪种人做朋友？",
+        options: [
+          { key: "A", text: "穿定制西装、效率极高、从不废话的精英" },
+          { key: "B", text: "穿潮牌卫衣、脑洞大开、热爱新鲜事物的青年" },
+          { key: "C", text: "穿棉麻衬衫、爱喝茶看书、温润有礼的文人" },
+          { key: "D", text: "穿人字拖、热情爽朗、半夜叫你出来吃宵夜的发小" }
+        ]
+      },
+      {
+        id: 14,
+        dimension: "维度五 · 灵魂底色",
+        text: "14. 你最讨厌城市里的哪种瞬间？",
+        options: [
+          { key: "A", text: "办事拖沓、讲究人情世故、不按规矩来" },
+          { key: "B", text: "节奏快到窒息、每个人脸上都写着焦虑" },
+          { key: "C", text: "冬天冷得刺骨、到处灰蒙蒙没有生机" },
+          { key: "D", text: "生活单调无聊、晚上八点街上就没人了" }
+        ]
+      },
+      {
+        id: 15,
+        dimension: "维度五 · 灵魂底色",
+        text: "15. 闭上眼，你觉得“理想生活”的核心关键词是？",
+        options: [
+          { key: "A", text: "搞钱与阶层跃迁" },
+          { key: "B", text: "自由与新鲜体验" },
+          { key: "C", text: "松弛与烟火日常" },
+          { key: "D", text: "稳定与秩序感" }
+        ]
+      }
+    ];
+
+    // 2. Empathetic Profiles & Full Official Administrative City Names (Rich Editorial Long-Form)
+    const resultProfiles = {
+      A: {
+        code: "主导倾向：A 型 · 强契约与高能量",
+        title: "高浓度契约都市",
+        quote: "“你不是冷漠，你只是把最宝贵的精力留给真正值得的人和事。”",
+        heroImage: {
+          url: "https://images.unsplash.com/photo-1480714378408-67cf0d13bc1b?auto=format&fit=crop&w=1200&q=80",
+          fallback: "https://placehold.co/1200x675/1E232A/FAF8F5?text=METROPOLITAN+SKYLINE+%C2%B7+A",
+          tag: "SKYLINE & EFFICIENCY · 现代天际线",
+          caption: "流光溢彩的现代都市天际线与克制有序的边界感"
+        },
+        sliceImage: {
+          url: "https://images.unsplash.com/photo-1497935586351-b67a49e012bf?auto=format&fit=crop&w=1200&q=80",
+          fallback: "https://placehold.co/1200x514/2C333D/FAF8F5?text=MORNING+ESPRESSO+%26+BISTRO",
+          caption: "清晨的冰美式与深夜亮着灯的街角小馆，永远接得住你的清醒与野心"
+        },
+        innerVoice: [
+          "你骨子里是一个极度清醒且珍惜羽毛的人。你讨厌无意义的社交寒暄，也受不了办事靠“托关系、看脸色”的潜规则。在熟人社会的黏腻人情里，你反而会感到局促与消耗。",
+          "你真正渴望的，是一个规则透明、效率至上的地方——只要专业能力够硬，没人在乎你的出身、口音、婚育状态或几点回家。哪怕下班路上有些疲惫，但看着窗外流光溢彩的摩天大楼与川流不息的车灯，你会由衷地感到“自己正处在时代跳动的脉搏上”，这种掌控感与丰沛的选择权，才是你安全感的真正来源。"
+        ],
+        dailySlice: [
+          "清晨 8:30，你拿着一杯冰美式快步走进通透的写字楼。同事之间专业克制、边界感极强，沟通直奔主题，下班后互不打扰，把“不越界”当作最高级别的礼貌。",
+          "傍晚六点半，结束高密度的脑力运转后，你可以一头扎进城市深处的独立剧场、先锋艺术展，或者约三两同频好友去一家隐蔽的 Bistro 小酌。哪怕加班到凌晨两点，楼下依然有亮着灯的精品超市，手机里随时能点到正宗的异国料理——这座城市永远清醒，也永远接得住你的野心与孤独。"
+        ],
+        cities: [
+          {
+            name: "上海市",
+            subtitle: "商业文明的极致样本与温柔边界感",
+            desc: "梧桐树下的咖啡香与陆家嘴的快节奏无缝切换。在这里，穿睡衣下楼买法棍和穿高定出席晚宴同样自然，每个人都在自己的轨道上体面奔跑，“不打扰”是整座城市最默契的契约。"
+          },
+          {
+            name: "广东省 · 深圳市",
+            subtitle: "年轻、纯市场化、零排外的科技丛林",
+            desc: "没有历史包袱，也不讲论资排辈。满大街都是跟你一样想靠双手改写剧本的同路人，四季常绿的海风与永不熄灭的写字楼灯光，给足了奋斗者最纯粹的公平感。"
+          },
+          {
+            name: "北京市",
+            subtitle: "顶级资源枢纽与厚重人文精神家园",
+            desc: "全国文化、科研与决策的心脏。它或许粗粝宏大，却拥有国内最顶尖的博物馆、高校与行业天花板，适合野心勃勃、需要宏大叙事与厚重底蕴滋养的你。"
+          }
+        ]
+      },
+      B: {
+        code: "主导倾向：B 型 · 审美与松弛平衡",
+        title: "新锐审美与松弛平衡体",
+        quote: "“你既不想被生活磨平棱角，也不愿为了搞钱彻底出卖灵魂。”",
+        heroImage: {
+          url: "https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1200&q=80",
+          fallback: "https://placehold.co/1200x675/C85A32/FAF8F5?text=AESTHETIC+%26+BALANCE+%C2%B7+B",
+          tag: "LAKESIDE & DESIGN · 山水与现代审美",
+          caption: "左手前沿商业美学，右手随时可抵达的湖光山色"
+        },
+        sliceImage: {
+          url: "https://images.unsplash.com/photo-1554118811-1e0d58224f24?auto=format&fit=crop&w=1200&q=80",
+          fallback: "https://placehold.co/1200x514/8C4A32/FAF8F5?text=SUNLIT+BALCONY+%26+CAFE",
+          caption: "有阳光洒进来的阳台、精品咖啡香与江畔落日，体面地努力，痛快地生活"
+        },
+        innerVoice: [
+          "你对生活品质有着敏锐的审美直觉，受不了老旧闭塞、缺乏美感的环境，但你对纯血“内卷”又有着本能的排斥。你拒绝把人生简化成一张冰冷的资产负债表。",
+          "你理想中的城市，必须是一种精妙的“中间态”：它既要有现代都市的便利、审美与新鲜感（独立书店、精品咖啡、Livehouse 与前沿商业），又能让你在周末一脚油门开进山水里发呆。你要的不是逃避现实的躺平，而是“体面地努力，痛快地生活”。"
+        ],
+        dailySlice: [
+          "工作日的下午，你在充满设计感的创意园区和朋友聊着新项目，窗外是修剪得宜的绿植与干净的街区；到了五六点，你沿着江边绿道或湖畔慢跑，看晚霞把水面染成温柔的橘粉色。",
+          "你的房子不需要大到夸张，但一定要有一个阳光能洒进来的阳台，摆满叫得出名字的植物。周末睡到自然醒，下楼走两步就是烟火气十足的社区小馆，下午去市集淘点手作器物——事业在往前走，日子也没有被辜负。"
+        ],
+        cities: [
+          {
+            name: "浙江省 · 杭州市",
+            subtitle: "数字经济浪潮与西湖茶山的温润交响",
+            desc: "左手是前沿的互联网与新消费浪潮，右手是西湖、九溪与龙井茶山的绵延绿意。在这里，你既能站在时代风口拼事业，又能随时在十分钟内逃进自然里喘口气。"
+          },
+          {
+            name: "江苏省 · 苏州市 / 南京市",
+            subtitle: "硬核工业底气与江南温婉秩序的共生",
+            desc: "既有千亿级产业集群与名校科研的硬核底气，又在骨子里透着江南的清雅与秩序感。城市整洁、园林静谧，居住体验在国内堪称顶级。"
+          },
+          {
+            name: "四川省 · 成都市",
+            subtitle: "新消费活力之都与骨子里的巴适包容",
+            desc: "全中国最懂生活美学的一线水准都市。这里对一切小众文化与奇思妙想都报以微笑，哪怕加班到深夜，一顿热辣滚烫的宵夜与街头的民谣也能瞬间治愈焦虑。"
+          },
+          {
+            name: "重庆市",
+            subtitle: "8D魔幻立体山城与直率滚烫的江湖气",
+            desc: "赛博朋克的霓虹轻轨穿楼而过，转角就是几十年不变的老茶馆与梯坎小面。这里的地形从不平庸，人心爽朗直接，每一天都充满鲜活的生命力。"
+          }
+        ]
+      },
+      C: {
+        code: "主导倾向：C 型 · 暖润与松弛烟火",
+        title: "暖冬烟火与慢调生活家",
+        quote: "“你对气候的敏感度远超常人，阳光和美食才是你对抗世界的底气。”",
+        heroImage: {
+          url: "https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=1200&q=80",
+          fallback: "https://placehold.co/1200x675/3D6B5E/FAF8F5?text=WARM+BREEZE+%26+SLOW+LIFE+%C2%B7+C",
+          tag: "EVERGREEN & COASTLINE · 暖冬与绿意",
+          caption: "终年常青的亚热带绿意与温柔海风，彻底告别刺骨寒冬"
+        },
+        sliceImage: {
+          url: "https://images.unsplash.com/photo-1555396273-367ea4eb4db5?auto=format&fit=crop&w=1200&q=80",
+          fallback: "https://placehold.co/1200x514/4F7A6D/FAF8F5?text=NIGHT+MARKET+%26+WARM+DUSK",
+          caption: "晚风习习的林荫道与凌晨依然热气腾腾的街角宵夜摊"
+        },
+        innerVoice: [
+          "你是一个把“体感舒适度”和“当下幸福感”放在首位的生活家。一到湿冷刺骨或灰蒙蒙的冬天，你的能量条就会自动见底；如果还要在漫长的通勤和天价房贷里消耗生命，你会觉得整个人都在枯萎。",
+          "对你而言，真正的富足不是银行卡里冰冷的数字，而是不用穿厚重羽绒服的自由、下楼就能吃到的新鲜食材，以及街坊邻里那句熟络的“老样子？”。你向往的是把日子过出质感、把时间还给自己的慢调人生。"
+        ],
+        dailySlice: [
+          "哪怕在一年中最冷的月份，午后的阳光依然暖洋洋地照在身上，你穿着一件薄卫衣在林荫道上散步。傍晚时分，去海边或江畔吹吹微凉的晚风，看天空慢慢变成深邃的蓝调。",
+          "晚上九点，属于这座城市的夜生活才刚刚苏醒。你趿拉着人字拖走进楼下的老字号粉店或海鲜大排档，花很少的钱就能吃到刚出锅的镬气美食，身边是三五好友的笑谈声，时间在这里慢得像一首散文诗。"
+        ],
+        cities: [
+          {
+            name: "广西壮族自治区 · 南宁市 / 北海市",
+            subtitle: "常青绿意与酸辣宵夜编织的松弛天堂",
+            desc: "满眼终年不败的亚热带绿意，几乎没有刺骨的寒冬。南宁凌晨三点依然灯火通明的酸嘢与老友粉，北海银滩温柔的海风与极低的物价，把“松弛感”刻进了每一寸空气里。"
+          },
+          {
+            name: "福建省 · 厦门市 / 福州市",
+            subtitle: "推窗见海的文艺街巷与温润鲜美日常",
+            desc: "三角梅一年四季爬满老别墅的红砖墙，转角就能遇见大海。讲究食材本味的清甜煲汤、海鲜捞化与茶文化，将日子滋养得温润而从容。"
+          },
+          {
+            name: "云南省 · 昆明市 / 大理白族自治州",
+            subtitle: "低垂的云朵与抚平一切焦虑的精神牧场",
+            desc: "抬头就是澄澈蓝天与触手可及的云团，四季如春的气候让人彻底忘却季节更替的焦灼。这里聚集了无数重新定义生活的人，适合找回内心的秩序与自由。"
+          },
+          {
+            name: "台湾省 · 台北市 / 高雄市",
+            subtitle: "现代便利与浓郁市井人情味的完美融合",
+            desc: "发达的捷运网络与24小时书店提供了极致的现代便利，而巷弄里的夜市摊主、温和有礼的邻里氛围与湿润暖风，则给人一种踏实又温柔的包裹感。"
+          },
+          {
+            name: "海南省 · 海口市 / 三亚市",
+            subtitle: "彻底告别羽绒服的椰风海韵度假日常",
+            desc: "北纬18度到20度的阳光与海浪，老爸茶馆里悠闲的午后时光，加上自贸港日渐开放的活力，适合把每一天都过成海岛假期的你。"
+          }
+        ]
+      },
+      D: {
+        code: "主导倾向：D 型 · 厚重与爽朗归属",
+        title: "厚重归属与爽朗烟火派",
+        quote: "“你喜欢脚踏实地的确定感，讨厌虚头巴脑的浮躁。”",
+        heroImage: {
+          url: "https://images.unsplash.com/photo-1508804185872-d7badad00f7d?auto=format&fit=crop&w=1200&q=80",
+          fallback: "https://placehold.co/1200x675/8A5A2B/FAF8F5?text=HERITAGE+%26+WARMTH+%C2%B7+D",
+          tag: "HERITAGE & ORDER · 古韵与四季分明",
+          caption: "四季分明的干脆节奏、厚重历史文脉与脚踏实地的安居乐业"
+        },
+        sliceImage: {
+          url: "https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=1200&q=80",
+          fallback: "https://placehold.co/1200x514/6E4721/FAF8F5?text=WARM+HEARTH+%26+OLD+FRIENDS",
+          caption: "冬日暖气房里的热气腾腾与老友相聚时的爽朗笑声"
+        },
+        innerVoice: [
+          "你是一个重情义、讲规矩、追求脚踏实地确定感的人。你偏爱四季分明的干脆——冬天就该有凛冽的寒风与温暖的室内，夏天就该有痛快的阳光与冰镇啤酒。你讨厌虚头巴脑的画饼与过度包装，喜欢说话直来直去、办事痛快不绕弯子的氛围。",
+          "对你来说，一座城市能不能让你安心扎根，取决于它的“厚重感”与“人情味”：合理的房价、扎实的碳水美食、深厚的历史文脉，以及几个随时能约出来喝两杯的老友，这才是你心中最稳妥的人间烟火。"
+        ],
+        dailySlice: [
+          "冬天的傍晚，屋外飘着细雪，你推开家门瞬间被温暖的暖气包裹，换上短袖煮上一锅热气腾腾的涮肉或饺子。周末的午后，去有百年历史的公园或古城墙下走走，听着耳边爽朗熟悉的乡音。",
+          "下班后不用在路上耗费两个小时，十几分钟就能回到宽敞明亮的家里。休假时约上发小或同事在街边烧烤摊一坐，几串烤肉、几杯扎啤，所有的压力都在爽朗的笑声里烟消云散。"
+        ],
+        cities: [
+          {
+            name: "山东省 · 青岛市 / 济南市",
+            subtitle: "红瓦绿树的北方海滨与稳健泉城秩序",
+            desc: "青岛有红瓦绿树、碧海蓝天的欧陆风情与大口吃蛤蜊喝原浆的豪迈；济南有“家家泉水，户户垂杨”的温厚文脉与踏实稳健的生活节奏。"
+          },
+          {
+            name: "陕西省 · 西安市",
+            subtitle: "十三朝古都的厚重底气与碳水快乐天堂",
+            desc: "城墙根下的历史沉淀与满街肉夹馍、油泼面的扎实快乐。这里高校与科研院所云集，既有深厚的文化归属感，生活成本又极为友好。"
+          },
+          {
+            name: "湖南省 · 长沙市",
+            subtitle: "全中国最具幸福感的房价洼地与热烈烟火",
+            desc: "极具感染力的市井娱乐精神与消费活力，友好到让人感动的房价让年轻人毫无后顾之忧，满大街都是热情火辣、绝不内耗的生命力。"
+          },
+          {
+            name: "辽宁省 · 大连市 / 沈阳市",
+            subtitle: "干爽辽阔的性价比之王与幽默人情味",
+            desc: "极低的居住成本与宽敞的城市空间，自带语言天赋与幽默感的东北人情味能瞬间融化所有孤独感，让日子过得热气腾腾、舒展痛快。"
+          }
+        ]
+      },
+      MIXED: {
+        code: "主导倾向：多维均衡 · 跨界探索型",
+        title: "自由辽阔的跨界探索者",
+        quote: "“常规的格子间装不下你的灵魂，你需要更开阔的坐标系。”",
+        heroImage: {
+          url: "https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=1200&q=80",
+          fallback: "https://placehold.co/1200x675/475569/FAF8F5?text=OPEN+HORIZON+%26+FREEDOM+%C2%B7+EXPLORER",
+          tag: "VAST LANDSCAPE · 辽阔山河与自由",
+          caption: "天高云淡的开阔坐标系，低密度空间里的纯粹呼吸感"
+        },
+        sliceImage: {
+          url: "https://images.unsplash.com/photo-1501785888041-af3ef285b470?auto=format&fit=crop&w=1200&q=80",
+          fallback: "https://placehold.co/1200x514/334155/FAF8F5?text=MOUNTAINS+%26+STARRY+SKY",
+          caption: "在山川湖海与多元文化交汇处，找到不被定义的舒展人生"
+        },
+        innerVoice: [
+          "你的选择分布得极其均衡，这说明你的内心住着一个不愿被任何单一模板驯化的自由灵魂。你既欣赏现代都市的秩序与便利，又对千篇一律的钢筋水泥丛林感到审美疲劳；你既能适应快节奏的挑战，又在心底保留着对荒野、远方与独特文化的深切向往。",
+          "常规的城市评价体系很难定义你，你真正需要的是低密度带来的呼吸感、独特的地域文化景观，以及不被世俗标准裹挟的自由空间。"
+        ],
+        dailySlice: [
+          "你的生活不被固定的打卡钟所定义。在天高云淡的下午，你坐在能看见连绵山脉或辽阔天际线的窗边工作或阅读，手边是一杯带有浓郁本地风味的饮品。",
+          "周末你从不局限于商场与电影院，而是背上包去探索隐藏在城市边缘的峡谷、草原、古寺或湖泊。在更开阔的自然与多元文化交汇处，你总能找到最真实、最舒展的自己。"
+        ],
+        cities: [
+          {
+            name: "贵州省 · 贵阳市",
+            subtitle: "中国避暑之都与喀斯特山地的野性呼吸",
+            desc: "夏天凉爽到几乎不需要空调的“爽爽贵阳”，连绵的喀斯特山峦穿城而过，酸汤鱼、折耳根与深夜市井烟火交织，充满野性与自由的呼吸感。"
+          },
+          {
+            name: "新疆维吾尔自治区 · 乌鲁木齐市",
+            subtitle: "亚心之都的辽阔视界与多元文化盛宴",
+            desc: "离海洋最远却心胸最辽阔的城市。雪山近在咫尺，多元民族文化在这里交融共生，夜幕降临时分外迷人的烤肉与瓜果香气，适合不甘平庸的探索者。"
+          },
+          {
+            name: "内蒙古自治区 · 呼和浩特市 / 宁夏回族自治区 · 银川市",
+            subtitle: "塞上江南的舒缓时光与天高云淡",
+            desc: "没有大城市的拥挤与焦灼，天高云淡、道路宽阔。无论是草原都市的醇厚奶香与牛羊肉，还是塞上江南的温润湖泊，都让日子过得舒缓而自在。"
+          },
+          {
+            name: "西藏自治区 · 拉萨市",
+            subtitle: "离天空最近的日光之城与纯净精神力量",
+            desc: "全年三千小时的充沛日照，纯粹、静谧、充满超越世俗的精神力量。适合追求内心宁静、渴望在独特人生体验中沉淀自我的你。"
+          }
+        ]
+      }
+    };
+
+    // State Management
+    let currentIndex = 0;
+    let userAnswers = new Array(questions.length).fill(null);
+    let currentResultObj = null;
+
+    // DOM Elements
+    const introScreen = document.getElementById('intro-screen');
+    const quizScreen = document.getElementById('quiz-screen');
+    const resultScreen = document.getElementById('result-screen');
+    const headerBadge = document.getElementById('header-badge');
+
+    // Start Quiz
+    function startQuiz() {
+      currentIndex = 0;
+      userAnswers = new Array(questions.length).fill(null);
+      introScreen.classList.add('hidden');
+      resultScreen.classList.add('hidden');
+      quizScreen.classList.remove('hidden');
+      headerBadge.textContent = "测评进行中";
+      renderQuestion();
+    }
+
+    // Render Current Question
+    function renderQuestion() {
+      const q = questions[currentIndex];
+      const container = document.getElementById('question-container');
+
+      // Re-trigger subtle animation
+      container.classList.remove('fade-slide-enter');
+      void container.offsetWidth; // trigger reflow
+      container.classList.add('fade-slide-enter');
+
+      // Update Header & Progress
+      document.getElementById('dimension-tag').textContent = q.dimension;
+      document.getElementById('current-q-num').textContent = String(q.id).padStart(2, '0');
+      const progressPercent = ((currentIndex + 1) / questions.length) * 100;
+      document.getElementById('progress-bar').style.width = `${progressPercent}%`;
+
+      // Question Text
+      document.getElementById('question-text').textContent = q.text;
+
+      // Options List
+      const optionsList = document.getElementById('options-list');
+      optionsList.innerHTML = '';
+
+      q.options.forEach((opt) => {
+        const isSelected = userAnswers[currentIndex] === opt.key;
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.onclick = () => selectOption(opt.key);
+        btn.className = `option-btn w-full text-left p-4 sm:p-5 rounded-2xl border ${
+          isSelected ? 'option-selected border-accent' : 'border-stone-200/90 bg-paper/50'
+        } flex items-start space-x-3.5 cursor-pointer group`;
+
+        btn.innerHTML = `
+          <span class="flex-shrink-0 w-7 h-7 rounded-lg text-xs font-bold flex items-center justify-center transition-colors ${
+            isSelected
+              ? 'bg-accent text-white'
+              : 'bg-white border border-stone-200 text-muted group-hover:border-accent group-hover:text-accent'
+          }">
+            ${opt.key}
+          </span>
+          <span class="text-sm sm:text-base text-ink leading-relaxed pt-0.5 font-normal">
+            ${opt.text}
+          </span>
+        `;
+        optionsList.appendChild(btn);
+      });
+
+      // Prev / Next Buttons State
+      const prevBtn = document.getElementById('prev-btn');
+      prevBtn.disabled = currentIndex === 0;
+
+      const nextBtn = document.getElementById('next-btn');
+      if (userAnswers[currentIndex] !== null && currentIndex < questions.length - 1) {
+        nextBtn.classList.remove('hidden');
+      } else {
+        nextBtn.classList.add('hidden');
+      }
+    }
+
+    // Handle Option Selection
+    function selectOption(optionKey) {
+      userAnswers[currentIndex] = optionKey;
+      renderQuestion();
+
+      // Auto-advance after a crisp, tactile delay
+      setTimeout(() => {
+        if (currentIndex < questions.length - 1) {
+          currentIndex++;
+          renderQuestion();
+        } else {
+          calculateAndShowResult();
+        }
+      }, 240);
+    }
+
+    // Previous Question
+    function prevQuestion() {
+      if (currentIndex > 0) {
+        currentIndex--;
+        renderQuestion();
+      }
+    }
+
+    // Next Question (if user went back and wants to step forward)
+    function nextQuestion() {
+      if (currentIndex < questions.length - 1 && userAnswers[currentIndex] !== null) {
+        currentIndex++;
+        renderQuestion();
+      }
+    }
+
+    // Calculate Dominant Tendency & Display Result
+    function calculateAndShowResult() {
+      const counts = { A: 0, B: 0, C: 0, D: 0 };
+      userAnswers.forEach(ans => {
+        if (ans && counts.hasOwnProperty(ans)) {
+          counts[ans]++;
+        }
+      });
+
+      // Sort frequencies descending
+      const sorted = Object.entries(counts).sort((a, b) => b[1] - a[1]);
+      const topKey = sorted[0][0];
+      const topScore = sorted[0][1];
+      const secondScore = sorted[1][1];
+
+      // Determine if Balanced/Mixed (e.g., max score <= 4, or three-way tie, or very flat distribution)
+      let profileKey = topKey;
+      const thirdScore = sorted[2][1];
+      if (topScore <= 4 || (topScore === secondScore && secondScore === thirdScore)) {
+        profileKey = 'MIXED';
+      }
+
+      const profile = resultProfiles[profileKey];
+      currentResultObj = { profile, counts, profileKey };
+
+      // Populate Minimalist Editorial Result DOM
+      document.getElementById('result-code').textContent = profile.code;
+      document.getElementById('result-title').textContent = profile.title;
+      document.getElementById('result-quote').textContent = profile.quote;
+
+      // Populate Editorial Images with Graceful Fallbacks
+      const heroImgEl = document.getElementById('result-hero-img');
+      heroImgEl.onerror = function () {
+        this.onerror = null;
+        this.src = profile.heroImage.fallback;
+      };
+      heroImgEl.src = profile.heroImage.url;
+      document.getElementById('result-hero-tag').textContent = profile.heroImage.tag;
+      document.getElementById('result-hero-caption').firstElementChild.textContent = profile.heroImage.caption;
+
+      const sliceImgEl = document.getElementById('result-slice-img');
+      sliceImgEl.onerror = function () {
+        this.onerror = null;
+        this.src = profile.sliceImage.fallback;
+      };
+      sliceImgEl.src = profile.sliceImage.url;
+      document.getElementById('result-slice-caption').textContent = profile.sliceImage.caption;
+
+      // Render Multi-paragraph Inner Voice
+      const innerVoiceEl = document.getElementById('result-inner-voice');
+      innerVoiceEl.innerHTML = profile.innerVoice
+        .map(paragraph => `<p>${paragraph}</p>`)
+        .join('');
+
+      // Render Multi-paragraph Daily Slice
+      const dailySliceEl = document.getElementById('result-daily-slice');
+      dailySliceEl.innerHTML = profile.dailySlice
+        .map(paragraph => `<p>${paragraph}</p>`)
+        .join('');
+
+      // Render Clean Editorial Cities List (No heavy box borders, clean vertical flow)
+      const citiesContainer = document.getElementById('result-cities-list');
+      citiesContainer.innerHTML = '';
+      profile.cities.forEach((city, idx) => {
+        const entry = document.createElement('div');
+        entry.className = "py-6 first:pt-0 last:pb-0";
+        entry.innerHTML = `
+          <div class="flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-1 mb-2">
+            <h3 class="font-serif font-bold text-lg sm:text-xl text-ink">
+              <span class="font-mono text-xs text-accent mr-2">0${idx + 1}.</span>${city.name}
+            </h3>
+            <span class="text-xs text-muted tracking-wide">
+              ${city.subtitle}
+            </span>
+          </div>
+          <p class="text-sm sm:text-[15px] text-ink/80 leading-[1.85] pl-0 sm:pl-7">
+            ${city.desc}
+          </p>
+        `;
+        citiesContainer.appendChild(entry);
+      });
+
+      // Render Minimalist Hairline Spectrum Bars
+      const dimensionLabels = [
+        { key: 'A', label: 'A · 强契约与高效率都市感', color: 'bg-ink' },
+        { key: 'B', label: 'B · 新锐审美与生活平衡力', color: 'bg-accent' },
+        { key: 'C', label: 'C · 暖润气候与松弛烟火气', color: 'bg-sage' },
+        { key: 'D', label: 'D · 厚重底蕴与爽朗秩序感', color: 'bg-amber-700' }
+      ];
+
+      const barsContainer = document.getElementById('score-bars-container');
+      barsContainer.innerHTML = '';
+      dimensionLabels.forEach(item => {
+        const val = counts[item.key];
+        const pct = Math.round((val / questions.length) * 100);
+        const row = document.createElement('div');
+        row.innerHTML = `
+          <div class="flex justify-between items-baseline text-xs sm:text-sm mb-2">
+            <span class="text-ink/90 font-medium">${item.label}</span>
+            <span class="font-mono text-xs text-muted">${val} 题 · ${pct}%</span>
+          </div>
+          <div class="w-full h-[3px] bg-stone-200/80 rounded-full overflow-hidden">
+            <div class="h-full ${item.color} transition-all duration-700" style="width: ${pct}%"></div>
+          </div>
+        `;
+        barsContainer.appendChild(row);
+      });
+
+      document.getElementById('answer-sequence-tag').textContent = `序列：${userAnswers.join(' ')}`;
+
+      // Switch Views
+      quizScreen.classList.add('hidden');
+      resultScreen.classList.remove('hidden');
+      headerBadge.textContent = "专属测评手札";
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // Copy Shareable Report Text (Using document.execCommand for broad compatibility)
+    function copyResultText() {
+      if (!currentResultObj) return;
+      const { profile, counts } = currentResultObj;
+      const cityNames = profile.cities.map(c => c.name).join('、');
+
+      const shareText = [
+        `【中国城市生活契合度测评手札】`,
+        `灵魂栖息地人格：${profile.title}`,
+        `${profile.quote}`,
+        ``,
+        `▎懂你的内心戏`,
+        profile.innerVoice.join('\n'),
+        ``,
+        `▎理想日常切片`,
+        profile.dailySlice.join('\n'),
+        ``,
+        `▎为你锁定的坐标（标准行政全称）`,
+        `${cityNames}`,
+        ``,
+        `▎栖息基因比例：A(${counts.A}) / B(${counts.B}) / C(${counts.C}) / D(${counts.D})`
+      ].join('\n');
+
+      const textarea = document.createElement('textarea');
+      textarea.value = shareText;
+      textarea.style.position = 'fixed';
+      textarea.style.opacity = '0';
+      document.body.appendChild(textarea);
+      textarea.select();
+
+      try {
+        document.execCommand('copy');
+        showToast("测评报告已复制，快去分享吧！");
+      } catch (err) {
+        showToast("复制失败，请手动截图保存结果");
+      } finally {
+        document.body.removeChild(textarea);
+      }
+    }
+
+    // Toast Feedback Helper
+    function showToast(msg) {
+      const toast = document.getElementById('toast-box');
+      document.getElementById('toast-message').textContent = msg;
+      toast.classList.remove('opacity-0', 'translate-y-3');
+      toast.classList.add('opacity-100', 'translate-y-0');
+
+      setTimeout(() => {
+        toast.classList.remove('opacity-100', 'translate-y-0');
+        toast.classList.add('opacity-0', 'translate-y-3');
+      }, 2600);
+    }
+
+    // Restart Quiz
+    function restartQuiz() {
+      resultScreen.classList.add('hidden');
+      introScreen.classList.remove('hidden');
+      headerBadge.textContent = "15题深度人格侧写";
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+  </script>
+</body>
+</html>
